@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Love Story ❤️</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffecd2 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Welcome Screen */
+      .welcome-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 1s ease;
+      }
+
+      .welcome-screen.hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .welcome-text {
+        color: white;
+        font-size: 3em;
+        margin-bottom: 30px;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      .start-button {
+        background: white;
+        color: #764ba2;
+        border: none;
+        padding: 20px 50px;
+        font-size: 1.5em;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .start-button:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Main Content */
+      .main-content {
+        opacity: 0;
+        transition: opacity 2s ease;
+        padding: 20px;
+      }
+
+      .main-content.show {
+        opacity: 1;
+      }
+
+      /* Music Player */
+      .music-player {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 15px 25px;
+        border-radius: 50px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        z-index: 1000;
+        animation: slideIn 1s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(200px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      .music-icon {
+        font-size: 1.5em;
+        animation: rotate 3s linear infinite;
+      }
+
+      .music-icon.paused {
+        animation-play-state: paused;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .play-pause-btn {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.2em;
+        transition: all 0.3s ease;
+      }
+
+      .play-pause-btn:hover {
+        transform: scale(1.1);
+      }
+
+      /* Hero Section */
+      .hero {
+        text-align: center;
+        padding: 100px 20px 50px;
+        animation: fadeInDown 1.5s ease;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero h1 {
+        font-size: 4em;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 20px;
+        animation: heartbeat 2s infinite;
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        10%,
+        30% {
+          transform: scale(1.05);
+        }
+        20%,
+        40% {
+          transform: scale(1);
+        }
+      }
+
+      .hero-subtitle {
+        font-size: 1.5em;
+        color: #555;
+        font-style: italic;
+      }
+
+      /* Container */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* Photo Gallery Section */
+      .photo-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        margin: 50px 0;
+        flex-wrap: wrap;
+        animation: fadeIn 2s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .photo-card {
+        background: white;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        transition: all 0.5s ease;
+        position: relative;
+      }
+
+      .photo-card:hover {
+        transform: translateY(-10px) rotate(2deg);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      }
+
+      .photo-frame {
+        width: 250px;
+        height: 250px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5em;
+        overflow: hidden;
+      }
+
+      .photo-label {
+        text-align: center;
+        margin-top: 15px;
+        color: #764ba2;
+        font-weight: bold;
+        font-size: 1.2em;
+      }
+
+      /* Love Story Timeline */
+      .timeline {
+        margin: 80px 0;
+        position: relative;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        transform: translateX(-50%);
+      }
+
+      .timeline-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 50px 0;
+        position: relative;
+        animation: slideInTimeline 1s ease;
+      }
+
+      @keyframes slideInTimeline {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .timeline-content {
+        width: 45%;
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .timeline-content:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .timeline-item:nth-child(even) {
+        flex-direction: row-reverse;
+      }
+
+      .timeline-icon {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 60px;
+        background: white;
+        border: 4px solid #764ba2;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2em;
+        z-index: 1;
+      }
+
+      .timeline-date {
+        color: #764ba2;
+        font-weight: bold;
+        margin-bottom: 10px;
+        font-size: 1.1em;
+      }
+
+      .timeline-title {
+        font-size: 1.5em;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .timeline-description {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      /* Love Message Card */
+      .love-card {
+        background: linear-gradient(135deg, #fff5f5 0%, #ffe5ec 100%);
+        border-radius: 30px;
+        padding: 50px;
+        margin: 60px 0;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        animation: floatCard 3s ease-in-out infinite;
+      }
+
+      @keyframes floatCard {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .love-card h2 {
+        color: #e91e63;
+        font-size: 2.5em;
+        margin-bottom: 30px;
+      }
+
+      .love-card p {
+        font-size: 1.3em;
+        line-height: 1.8;
+        color: #555;
+        margin-bottom: 20px;
+      }
+
+      /* Interactive Hearts */
+      .hearts-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 999;
+      }
+
+      .floating-heart {
+        position: absolute;
+        font-size: 2em;
+        animation: floatUp 4s ease-in infinite;
+        opacity: 0;
+      }
+
+      @keyframes floatUp {
+        0% {
+          opacity: 1;
+          transform: translateY(0) rotate(0deg);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-1000px) rotate(360deg);
+        }
+      }
+
+      /* Counter Section */
+      .counter-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin: 60px 0;
+      }
+
+      .counter-box {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .counter-box:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .counter-icon {
+        font-size: 3em;
+        margin-bottom: 20px;
+      }
+
+      .counter-number {
+        font-size: 3em;
+        font-weight: bold;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 10px;
+      }
+
+      .counter-label {
+        color: #666;
+        font-size: 1.1em;
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        padding: 40px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 30px;
+        margin: 60px 0 30px;
+      }
+
+      .footer-heart {
+        font-size: 3em;
+        animation: heartbeat 1.5s infinite;
+        display: inline-block;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.5em;
+        }
+
+        .timeline::before {
+          left: 30px;
+        }
+
+        .timeline-item {
+          flex-direction: column !important;
+          align-items: flex-start;
+          padding-left: 80px;
+        }
+
+        .timeline-content {
+          width: 100%;
+        }
+
+        .timeline-icon {
+          left: 30px;
+        }
+
+        .photo-section {
+          flex-direction: column;
+        }
+
+        .music-player {
+          top: 10px;
+          right: 10px;
+          padding: 10px 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+      <div class="welcome-text">❤️ Selamat Datang ❤️</div>
+      <button class="start-button" onclick="startExperience()">Mulai Petualangan Cinta Kita</button>
+    </div>
+
+    <!-- Hearts Container -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Music Player -->
+    <div class="music-player">
+      <div class="music-icon" id="musicIcon">🎵</div>
+      <button class="play-pause-btn" id="playPauseBtn" onclick="toggleMusic()">▶️</button>
+      <audio id="bgMusic" loop>
+        <!-- Ganti dengan URL musik romantis Anda -->
+        <source src="./audio/Nadhif_Basalamah-bergema_sampai_selamanya.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+      <!-- Hero Section -->
+      <div class="hero">
+        <h1>Our Love Story ❤️</h1>
+        <p class="hero-subtitle">Cerita Cinta yang Tak Terlupakan</p>
+      </div>
+
+      <div class="container">
+        <!-- Photo Gallery -->
+        <div class="photo-section">
+          <div class="photo-card">
+            <div class="photo-frame">👩</div>
+            <div class="photo-label">Kamu</div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-frame" style="font-size: 4em">❤️</div>
+            <div class="photo-label">Cinta Kita</div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-frame">👨</div>
+            <div class="photo-label">Aku</div>
+          </div>
+        </div>
+
+        <!-- Love Message -->
+        <div class="love-card">
+          <h2>Untuk Kamu yang Tercinta 💕</h2>
+          <p>Setiap detik bersamamu adalah hadiah terindah dalam hidupku. Kamu bukan hanya pasanganku, tapi juga sahabat terbaikku, tempat pulangku, dan alasan tersenyumku setiap hari.</p>
+          <p>Setiap Candamu, Tawamu, Ceritamu, membuatku semakin mencintaimu, Setiap Tahun, Setiap Bulan, Setiap Hari, Setiap Jam, Bahkan Setiap Detik, dengan Kehadiranmu Membuatku Bahagia sepanjang Masa</p>
+          <p>Terima kasih sudah menjadi cahaya dalam hidupku. Aku berjanji untuk selalu ada untukmu, dalam suka maupun duka, selamanya.</p>
+        </div>
+
+        <!-- Counter Section -->
+        <div class="counter-section">
+          <div class="counter-box">
+            <div class="counter-icon">📅</div>
+            <div class="counter-number" id="daysCounter">0</div>
+            <div class="counter-label">Hari Bersama</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-icon">⏰</div>
+            <div class="counter-number" id="hoursCounter">0</div>
+            <div class="counter-label">Jam Penuh Cinta</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-icon">💝</div>
+            <div class="counter-number" id="momentsCounter">∞</div>
+            <div class="counter-label">Kenangan Indah</div>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-date">Juni 2024</div>
+              <div class="timeline-title">Pertemuan Pertama</div>
+              <div class="timeline-description">Hari dimana takdir mempertemukan kita. Saat itu aku tidak tahu bahwa kamu akan menjadi orang yang paling berarti dalam hidupku.</div>
+            </div>
+            <div class="timeline-icon">✨</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-date">04 Juli 2025</div>
+              <div class="timeline-title">Kencan Pertama</div>
+              <div class="timeline-description">
+                Kencan pertama kita yang canggung tapi manis. Aku masih ingat bagaimana degupan jantungku saat pertama kali melihat dirimu, apalagi waktu kita sama-sama kikuk makan es krim itu—dinginnya nggak ada apa-apanya dibanding
+                hangatnya perasaan yang muncul waktu itu.
+              </div>
+            </div>
+            <div class="timeline-icon">🍦</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-date">13 Juli 2024</div>
+              <div class="timeline-title">Jadi Pasangan</div>
+              <div class="timeline-description">Hari dimana kamu resmi menjadi milikku dan aku milikmu. Hari terindah dalam hidupku!</div>
+            </div>
+            <div class="timeline-icon">💑</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-date">Sekarang & Selamanya</div>
+              <div class="timeline-title">Masa Depan Bersama</div>
+              <div class="timeline-description">Setiap hari adalah petualangan baru bersamamu. Aku tidak sabar untuk menulis lebih banyak cerita indah bersamamu.</div>
+            </div>
+            <div class="timeline-icon">🌟</div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+          <div class="footer-heart">❤️</div>
+          <p style="margin-top: 20px; font-size: 1.2em; color: #764ba2">
+            Dibuat dengan sepenuh hati untuk orang tersayang<br />
+            I Love You to the Moon and Back 🌙
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Audio Control
+      const bgMusic = document.getElementById("bgMusic");
+      const playPauseBtn = document.getElementById("playPauseBtn");
+      const musicIcon = document.getElementById("musicIcon");
+      let isPlaying = false;
+
+      function toggleMusic() {
+        if (isPlaying) {
+          bgMusic.pause();
+          playPauseBtn.textContent = "▶️";
+          musicIcon.classList.add("paused");
+        } else {
+          bgMusic.play();
+          playPauseBtn.textContent = "⏸️";
+          musicIcon.classList.remove("paused");
+        }
+        isPlaying = !isPlaying;
+      }
+
+      // Start Experience
+      function startExperience() {
+        document.getElementById("welcomeScreen").classList.add("hide");
+        document.getElementById("mainContent").classList.add("show");
+
+        // Auto play music (with user interaction)
+        setTimeout(() => {
+          bgMusic
+            .play()
+            .then(() => {
+              isPlaying = true;
+              playPauseBtn.textContent = "⏸️";
+              musicIcon.classList.remove("paused");
+            })
+            .catch((err) => {
+              console.log("Auto-play prevented");
+            });
+        }, 500);
+
+        // Start heart animation
+        setInterval(createFloatingHeart, 2000);
+      }
+
+      // Floating Hearts
+      function createFloatingHeart() {
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+        heart.style.fontSize = Math.random() * 1 + 1.5 + "em";
+
+        document.getElementById("heartsContainer").appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }
+
+      // Counter Animation
+      const startDate = new Date("2025-07-13"); // Ganti dengan tanggal mulai hubungan
+      const now = new Date();
+      const daysDiff = Math.floor((now - startDate) / (1000 * 60 * 60 * 24));
+      const hoursDiff = Math.floor((now - startDate) / (1000 * 60 * 60));
+
+      function animateCounter(element, target, suffix = "") {
+        let current = 0;
+        const increment = target / 100;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            element.textContent = Math.floor(target) + suffix;
+            clearInterval(timer);
+          } else {
+            element.textContent = Math.floor(current) + suffix;
+          }
+        }, 20);
+      }
+
+      // Start counters when page loads
+      setTimeout(() => {
+        animateCounter(document.getElementById("daysCounter"), daysDiff);
+        animateCounter(document.getElementById("hoursCounter"), hoursDiff);
+      }, 1000);
+
+      // Interactive timeline items
+      const timelineItems = document.querySelectorAll(".timeline-item");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.animation = "slideInTimeline 1s ease forwards";
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      timelineItems.forEach((item) => {
+        observer.observe(item);
+      });
+    </script>
+  </body>
+</html>
